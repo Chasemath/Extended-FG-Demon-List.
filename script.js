@@ -475,12 +475,21 @@ function renderChallenges() {
   }).join("") || `<p class="empty">No challenges yet. Add one in <code>challenges.js</code>.</p>`;
 }
 
+// ---------- Guidelines page (content is editable in guidelines.js) ----------
+function renderGuidelines() {
+  const box = $("guidelines");
+  const data = (typeof GUIDELINES !== "undefined" && GUIDELINES) ? GUIDELINES : { title: "Site Guidelines", tagline: "", items: [] };
+  box.innerHTML = `<h2>${esc(data.title || "Site Guidelines")}</h2>${data.tagline ? `<p class="sub">${esc(data.tagline)}</p>` : ""}` +
+    ((data.items || []).map(item => `<article class="guideline-item"><h3>${esc(item.title || "Guideline")}</h3><p>${esc(item.text || "")}</p></article>`).join("") || `<p class="empty">No guidelines have been added yet. Edit <code>guidelines.js</code> to add them.</p>`);
+}
+
 // ---------- Menu (three lines, top left) ----------
 function showTab(id) {
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
-  ["levels", "grinds", "challenges", "players", "roulette", "chess", "submit", "admin"].forEach(t => { $(t).hidden = t !== id; });
+  ["levels", "grinds", "challenges", "players", "roulette", "chess", "guidelines", "submit", "admin"].forEach(t => { $(t).hidden = t !== id; });
   if (id === "admin") renderAdmin();
   if (id === "chess") renderChess();
+  if (id === "guidelines") renderGuidelines();
 }
 function setupMenu() {
   const btn = document.createElement("button");
@@ -490,7 +499,8 @@ function setupMenu() {
   const drawer = document.createElement("aside"); drawer.id = "menu-drawer"; drawer.hidden = true;
   drawer.innerHTML = `<h3>Menu</h3>
     <button type="button" data-menu="settings">Site settings</button>
-    <button type="button" data-menu="challenges">Challenge list</button>`;
+    <button type="button" data-menu="challenges">Challenge list</button>
+    <button type="button" data-menu="guidelines">Guidelines</button>`;
   document.body.append(btn, veil, drawer);
   const close = () => { drawer.hidden = true; veil.hidden = true; };
   btn.addEventListener("click", () => { drawer.hidden = !drawer.hidden; veil.hidden = drawer.hidden; });
@@ -499,6 +509,7 @@ function setupMenu() {
     const m = e.target.closest("[data-menu]"); if (!m) return;
     close();
     if (m.dataset.menu === "challenges") showTab("challenges");
+    else if (m.dataset.menu === "guidelines") showTab("guidelines");
     else if (window.openSiteSettings) window.openSiteSettings();
   });
 }
