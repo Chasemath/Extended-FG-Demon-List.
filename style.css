@@ -136,3 +136,9 @@ nav a.navlink:hover { border-color: var(--accent); }
 .chess-status { background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 12px; font-weight: 700; }
 .chess-moves { max-height: 180px; overflow: auto; overflow-wrap: anywhere; padding: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; font-size: .9rem; }
 @media (max-width: 620px) { .chess-layout { grid-template-columns: 1fr; } .chess-board { max-width: 100%; } }
+
+
+/* ---------- guidelines page ---------- */
+.guideline-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 10px 0; }
+.guideline-item h3 { margin: 0 0 6px; color: var(--accent); }
+.guideline-item p { margin: 0; white-space: pre-wrap; }
