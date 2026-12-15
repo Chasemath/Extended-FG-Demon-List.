@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demonlist</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="settings.js"></script>
+</head>
+<body>
+  <header>
+    <h1 id="site-name"></h1>
+    <p id="site-tagline"></p>
+  </header>
+
+  <nav>
+    <button data-tab="levels" class="active">Levels</button>
+    <button data-tab="grinds">Grinds</button>
+    <button data-tab="players">Players</button>
+    <div class="nav-dropdown">
+      <button type="button" id="mini-games-toggle" aria-expanded="false">Mini Games ▾</button>
+      <div class="nav-dropdown-menu" id="mini-games-menu" hidden>
+        <button type="button" data-tab="roulette">Level Roulette</button>
+        <button type="button" data-tab="chess">Chess</button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="msg" class="msg" hidden></div>
+
+  <main>
+    <section id="levels"></section>
+    <section id="grinds" hidden></section>
+    <section id="challenges" hidden></section>
+    <section id="players" hidden></section>
+    <section id="roulette" hidden></section>
+    <section id="chess" hidden></section>
+    <section id="guidelines" hidden></section>
+    <section id="submit" hidden></section>
+    <section id="admin" hidden></section>
+  </main>
+
+  <footer>Edit settings in <code>config.js</code> your grinds in <code>grinds.js</code> and your challenge list in <code>challenges.js</code> and your guidelines in <code>guidelines.js</code>.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="grinds.js"></script>
+  <script src="challenges.js"></script>
+  <script src="guidelines.js"></script>
+  <script src="./chess.js?v=3"></script>
+  <script src="script.js"></script>
+</body>
+</html>
